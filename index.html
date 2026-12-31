@@ -4,49 +4,569 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="My first static website built with HTML, CSS and JavaScript.">
-    <title>My Static Website</title>
+
+    <title>Nova Studio | Digital Experiences</title>
+
+    <meta name="description"
+        content="Nova Studio creates modern, responsive and innovative digital experiences.">
+
+    <meta name="keywords"
+        content="web design, development, portfolio, digital studio">
+
+    <meta name="author" content="Nova Studio">
+    <meta name="theme-color" content="#080b16">
+
+    <meta property="og:title" content="Nova Studio | Digital Experiences">
+    <meta property="og:description"
+        content="Building modern digital experiences for the future.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <header>
-        <nav class="navbar">
-            <h2>My Website</h2>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+
+            <a href="#home" class="logo">
+                NOVA<span>.</span>
+            </a>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle"
+                    id="themeToggle"
+                    aria-label="Switch color theme">
+                    ☀
+                </button>
+
+                <a href="#contact" class="btn btn-small">
+                    Let's Talk <span>↗</span>
+                </a>
+            </div>
+
         </nav>
     </header>
 
     <main>
-        <section id="home" class="hero">
-            <h1>Welcome to My Website</h1>
-            <p>Built using HTML, CSS and JavaScript.</p>
 
-            <button id="welcomeBtn">Click Me</button>
-            <p id="message"></p>
+        <!-- Hero -->
+        <section class="hero section" id="home">
+
+            <div class="hero-glow glow-one"></div>
+            <div class="hero-glow glow-two"></div>
+
+            <div class="container hero-content">
+
+                <div class="hero-text reveal">
+
+                    <span class="eyebrow">
+                        <span class="status-dot"></span>
+                        CREATIVE DIGITAL STUDIO
+                    </span>
+
+                    <h1>
+                        We Build
+                        <span class="gradient-text">Digital</span>
+                        Experiences
+                        That Matter.
+                    </h1>
+
+                    <p class="hero-description">
+                        Transforming creative ideas into powerful,
+                        modern and meaningful digital experiences.
+                        Design smarter. Build better. Grow faster.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn">
+                            Explore Projects <span>↗</span>
+                        </a>
+
+                        <a href="#about" class="btn btn-outline">
+                            Discover More
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <span class="trust-line"></span>
+                        <p>Creative thinking. Powerful technology.</p>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual reveal">
+
+                    <div class="visual-card">
+
+                        <div class="visual-top">
+                            <div class="window-dots">
+                                <i></i><i></i><i></i>
+                            </div>
+                            <span>CREATIVE MODE</span>
+                        </div>
+
+                        <div class="visual-center">
+                            <div class="orbit orbit-one"></div>
+                            <div class="orbit orbit-two"></div>
+
+                            <div class="core">
+                                <span>N</span>
+                            </div>
+                        </div>
+
+                        <div class="visual-bottom">
+                            <div>
+                                <small>OUR APPROACH</small>
+                                <h3>Think Beyond.</h3>
+                            </div>
+                            <span class="visual-arrow">↗</span>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-tag tag-top">
+                        ✦ Innovation First
+                    </div>
+
+                    <div class="floating-tag tag-bottom">
+                        <span class="status-dot"></span>
+                        Always Creating
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="#about" class="scroll-indicator">
+                SCROLL TO EXPLORE
+                <span>↓</span>
+            </a>
+
         </section>
 
-        <section id="about" class="content">
-            <h2>About Us</h2>
-            <p>This is a simple static website hosted on GitHub Pages.</p>
+        <!-- About -->
+        <section class="section about-section" id="about">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">01 / ABOUT US</span>
+                    <h2>
+                        Turning Ideas Into
+                        <span class="gradient-text">Reality.</span>
+                    </h2>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-main reveal">
+                        <h3>
+                            Technology meets creativity.
+                        </h3>
+
+                        <p>
+                            We believe great digital products start
+                            with great ideas. Our mission is to combine
+                            thoughtful design, modern technologies and
+                            creative thinking to build experiences
+                            that make a difference.
+                        </p>
+
+                        <a href="#contact" class="text-link">
+                            Work with us <span>↗</span>
+                        </a>
+                    </div>
+
+                    <div class="about-card reveal">
+                        <span class="about-icon">✦</span>
+                        <h3>Our Vision</h3>
+                        <p>
+                            Create meaningful digital experiences
+                            that inspire people and move businesses forward.
+                        </p>
+                    </div>
+
+                    <div class="about-card reveal">
+                        <span class="about-icon">◎</span>
+                        <h3>Our Mission</h3>
+                        <p>
+                            Deliver quality, creativity and innovation
+                            through every digital solution.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
-        <section id="contact" class="content">
-            <h2>Contact Us</h2>
-            <p>Email: example@email.com</p>
+        <!-- Statistics -->
+        <section class="stats-section">
+
+            <div class="container stats-grid">
+
+                <div class="stat-item reveal">
+                    <h3 class="counter" data-target="50">0</h3>
+                    <span>+</span>
+                    <p>Creative Ideas</p>
+                </div>
+
+                <div class="stat-item reveal">
+                    <h3 class="counter" data-target="25">0</h3>
+                    <span>+</span>
+                    <p>Projects Built</p>
+                </div>
+
+                <div class="stat-item reveal">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <span>+</span>
+                    <p>Happy Clients</p>
+                </div>
+
+                <div class="stat-item reveal">
+                    <h3 class="counter" data-target="100">0</h3>
+                    <span>%</span>
+                    <p>Creative Focus</p>
+                </div>
+
+            </div>
+
         </section>
+
+        <!-- Services -->
+        <section class="section" id="services">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">02 / WHAT WE DO</span>
+
+                    <h2>
+                        Solutions Designed
+                        <span class="gradient-text">For Growth.</span>
+                    </h2>
+
+                    <p>
+                        We combine design and technology to create
+                        better digital solutions.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card reveal">
+                        <div class="service-icon">⌘</div>
+                        <span class="card-number">01</span>
+                        <h3>Web Development</h3>
+                        <p>
+                            Responsive, fast and scalable websites
+                            built with modern web technologies.
+                        </p>
+                        <a href="#contact" class="card-link">Learn More ↗</a>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon">✧</div>
+                        <span class="card-number">02</span>
+                        <h3>UI / UX Design</h3>
+                        <p>
+                            Beautiful, user-friendly interfaces
+                            designed to create meaningful experiences.
+                        </p>
+                        <a href="#contact" class="card-link">Learn More ↗</a>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-icon">◈</div>
+                        <span class="card-number">03</span>
+                        <h3>Digital Solutions</h3>
+                        <p>
+                            Smart digital products that help
+                            businesses improve and grow.
+                        </p>
+                        <a href="#contact" class="card-link">Learn More ↗</a>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Projects -->
+        <section class="section projects-section" id="projects">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">03 / OUR WORK</span>
+
+                    <h2>
+                        Selected
+                        <span class="gradient-text">Projects.</span>
+                    </h2>
+
+                    <p>
+                        A collection of creative ideas and digital work.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project-card reveal">
+                        <div class="project-art project-art-one">
+                            <span class="project-symbol">N.</span>
+                            <span class="project-label">DIGITAL EXPERIENCE</span>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>Digital Platform</h3>
+                                <p>Web Development</p>
+                            </div>
+                            <a href="#contact" aria-label="Discuss digital platform project">↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-art project-art-two">
+                            <span class="project-symbol">S.</span>
+                            <span class="project-label">CREATIVE SOLUTION</span>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>Creative Website</h3>
+                                <p>UI / UX Design</p>
+                            </div>
+                            <a href="#contact" aria-label="Discuss creative website project">↗</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-art project-art-three">
+                            <span class="project-symbol">X.</span>
+                            <span class="project-label">FUTURE TECHNOLOGY</span>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>Smart Solutions</h3>
+                                <p>Digital Innovation</p>
+                            </div>
+                            <a href="#contact" aria-label="Discuss smart solutions project">↗</a>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Call to action -->
+        <section class="cta-section">
+
+            <div class="container cta-content reveal">
+
+                <span class="eyebrow">HAVE AN IDEA?</span>
+
+                <h2>
+                    Let's Create Something
+                    <span class="gradient-text">Amazing.</span>
+                </h2>
+
+                <p>
+                    Your next big idea deserves a great digital experience.
+                </p>
+
+                <a href="#contact" class="btn">
+                    Start a Conversation ↗
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Contact -->
+        <section class="section contact-section" id="contact">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">04 / GET IN TOUCH</span>
+
+                    <h2>
+                        Let's Talk About
+                        <span class="gradient-text">Your Idea.</span>
+                    </h2>
+
+                    <p>
+                        Have a project in mind? Send us a message.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-details reveal">
+
+                        <h3>Let's build something great together.</h3>
+
+                        <p>
+                            Tell us about your project, goals or ideas.
+                            We would love to hear from you.
+                        </p>
+
+                        <div class="contact-detail">
+                            <span>✉</span>
+                            <div>
+                                <small>EMAIL US</small>
+                                <a href="mailto:hello@example.com">
+                                    hello@example.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail">
+                            <span>◎</span>
+                            <div>
+                                <small>LOCATION</small>
+                                <p>Available Worldwide</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <form class="contact-form reveal" id="contactForm">
+
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="Project discussion"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                placeholder="Tell us about your project..."
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn submit-btn">
+                            Send Message <span>↗</span>
+                        </button>
+
+                        <p class="form-note" id="formNote" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 My Website. All Rights Reserved.</p>
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <a href="#home" class="logo">
+                    NOVA<span>.</span>
+                </a>
+
+                <p>
+                    Building meaningful digital experiences.
+                </p>
+
+                <a href="#home" class="back-top">
+                    Back to top ↑
+                </a>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © <span id="currentYear"></span> Nova Studio.
+                    All rights reserved.
+                </p>
+
+                <p>Designed with creativity and passion.</p>
+            </div>
+
+        </div>
+
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Back to Top -->
+    <button id="backToTop"
+        class="back-to-top"
+        aria-label="Back to top">
+        ↑
+    </button>
+
 </body>
 </html>
