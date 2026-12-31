@@ -7,73 +7,121 @@ on:
     branches:
       - main
 
-  pull_request:
-    branches:
-      - main
+  workflow_dispatch:
 
-# Job configuration
+# Workflow permissions
+permissions:
+  contents: read
+
 jobs:
   validate:
+
     name: Validate Nova Studio Website
+
     runs-on: ubuntu-latest
+
+    # Connect GitHub Environment
+    environment: production
+
+    # Read environment variables and secret
+    env:
+      SITE_NAME: ${{ vars.SITE_NAME }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      CI_SECRET: ${{ secrets.CI_DEMO_SECRET }}
 
     steps:
 
-      # Step 1: Checkout repository
+      # Step 1: Checkout Repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Step 2: Validate HTML
-      - name: Validate HTML
-        run: |
-          echo "Checking HTML file..."
-          test -f index.html
-          grep -q '<html' index.html
-          grep -q '<title>' index.html
-          echo "HTML validation successful!"
-
-      # Step 3: Validate CSS
-      - name: Validate CSS
-        run: |
-          echo "Checking CSS file..."
-          test -f style.css
-          grep -q ':root' style.css
-          grep -q '@media' style.css
-          echo "CSS validation successful!"
-
-      # Step 4: Setup Node.js
+      # Step 2: Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      # Step 5: Validate JavaScript
+      # Step 3: Validate Environment Variables
+      - name: Check Environment Variables
+        run: |
+          echo "Checking environment variables..."
+
+          test -n "$SITE_NAME"
+          test -n "$SITE_URL"
+          test -n "$CONTACT_EMAIL"
+
+          echo "Website: $SITE_NAME"
+          echo "Website URL: $SITE_URL"
+          echo "Contact email: $CONTACT_EMAIL"
+
+          echo "Environment variables loaded successfully!"
+
+      # Step 4: Validate Environment Secret
+      - name: Check Environment Secret
+        run: |
+          echo "Checking GitHub secret..."
+
+          if [ -z "$CI_SECRET" ]; then
+            echo "Secret is missing!"
+            exit 1
+          fi
+
+          echo "Secret is configured successfully!"
+          echo "Secret value is protected."
+
+      # Step 5: Validate HTML
+      - name: Validate HTML
+        run: |
+          echo "Checking HTML..."
+
+          test -f index.html
+          grep -q '<html' index.html
+          grep -q '<title>' index.html
+
+          echo "HTML validation passed!"
+
+      # Step 6: Validate CSS
+      - name: Validate CSS
+        run: |
+          echo "Checking CSS..."
+
+          test -f style.css
+          grep -q ':root' style.css
+          grep -q '@media' style.css
+
+          echo "CSS validation passed!"
+
+      # Step 7: Validate JavaScript
       - name: Validate JavaScript
         run: |
-          echo "Checking JavaScript file..."
+          echo "Checking JavaScript..."
+
           test -f script.js
           node --check script.js
-          echo "JavaScript syntax validation successful!"
 
-      # Step 6: Verify HTML and CSS connection
-      - name: Check CSS Connection
+          echo "JavaScript validation passed!"
+
+      # Step 8: Check File Connections
+      - name: Verify Website Connections
         run: |
+          echo "Checking CSS connection..."
           grep -q 'href="style.css"' index.html
-          echo "CSS file connected successfully!"
 
-      # Step 7: Verify HTML and JavaScript connection
-      - name: Check JavaScript Connection
-        run: |
+          echo "Checking JavaScript connection..."
           grep -q 'src="script.js"' index.html
-          echo "JavaScript file connected successfully!"
 
-      # Step 8: Final CI status
+          echo "All files are connected!"
+
+      # Step 9: Final Success
       - name: CI Success
         run: |
-          echo "=================================="
-          echo "NOVA STUDIO WEBSITE CI PASSED"
-          echo "HTML validation: PASSED"
-          echo "CSS validation: PASSED"
-          echo "JavaScript validation: PASSED"
-          echo "File connections: PASSED"
-          echo "=================================="
+          echo "================================"
+          echo "$SITE_NAME CI COMPLETED"
+          echo "Environment: production"
+          echo "HTML: PASSED"
+          echo "CSS: PASSED"
+          echo "JavaScript: PASSED"
+          echo "Environment Variables: PASSED"
+          echo "Environment Secret: PASSED"
+          echo "================================"
