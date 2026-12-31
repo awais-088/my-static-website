@@ -1,1 +1,79 @@
 
+name: Nova Studio - Static Website CI
+
+# Workflow triggers
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+# Job configuration
+jobs:
+  validate:
+    name: Validate Nova Studio Website
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Checkout repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Validate HTML
+      - name: Validate HTML
+        run: |
+          echo "Checking HTML file..."
+          test -f index.html
+          grep -q '<html' index.html
+          grep -q '<title>' index.html
+          echo "HTML validation successful!"
+
+      # Step 3: Validate CSS
+      - name: Validate CSS
+        run: |
+          echo "Checking CSS file..."
+          test -f style.css
+          grep -q ':root' style.css
+          grep -q '@media' style.css
+          echo "CSS validation successful!"
+
+      # Step 4: Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Step 5: Validate JavaScript
+      - name: Validate JavaScript
+        run: |
+          echo "Checking JavaScript file..."
+          test -f script.js
+          node --check script.js
+          echo "JavaScript syntax validation successful!"
+
+      # Step 6: Verify HTML and CSS connection
+      - name: Check CSS Connection
+        run: |
+          grep -q 'href="style.css"' index.html
+          echo "CSS file connected successfully!"
+
+      # Step 7: Verify HTML and JavaScript connection
+      - name: Check JavaScript Connection
+        run: |
+          grep -q 'src="script.js"' index.html
+          echo "JavaScript file connected successfully!"
+
+      # Step 8: Final CI status
+      - name: CI Success
+        run: |
+          echo "=================================="
+          echo "NOVA STUDIO WEBSITE CI PASSED"
+          echo "HTML validation: PASSED"
+          echo "CSS validation: PASSED"
+          echo "JavaScript validation: PASSED"
+          echo "File connections: PASSED"
+          echo "=================================="
